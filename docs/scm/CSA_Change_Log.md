@@ -6,5 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | `CR-001` | Login authentication defect rejecting valid user passwords | Critical Defect | Critical | `CI-SRC-001`, `CI-TST-001` | CCB / Emergency PM | Pending | Submitted | `hotfix/cr-001-login-auth` |
 | `CR-002` | Add PDF report export / QR code generation for review requests | New Requirement | High | `CI-REQ-001`, `CI-SRC-002`, `CI-SRC-006`, `CI-TST-002` | CCB | Pending | Submitted | `feature/cr-002-pdf-qr-export` |
-| `CR-003` | Database query optimization & indexing for review requests | Performance Change | Medium | `CI-DES-002`, `CI-SRC-003`, `CI-TST-003` | PM (Fast-track) | Pending | Submitted | `feature/cr-003-db-optimization` |
+| `CR-003` | Database query optimization & indexing for review requests | Performance Change | Medium | `CI-DES-002`, `CI-SRC-003`, `CI-TST-003` | PM (Fast-track) | Approved | Implemented | `feature/cr-003-db-optimization` |
 | `CR-004` | AI Chatbot & Real-time Video Appeal Integration | High-Risk / Low-ROI Enhancement | Low | `CI-REQ-001`, `CI-DES-001` | CCB | Rejected / Deferred *(Retained)* | Closed (Rejected) | N/A |
+
+**Latest Target Release:** `v1.1.0` — Includes CR-003 composite database indexing optimization.
