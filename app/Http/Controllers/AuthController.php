@@ -28,8 +28,11 @@ class AuthController extends Controller
             'email.email' => 'Please enter a valid email address.',
         ]);
 
+        // CR-001: Normalize email (trim + lowercase) so valid credentials are never rejected due to casing/spaces
+        $credentials['email'] = Str::lower(trim($credentials['email']));
+
         // Lock login for 5 minutes after 5 failed attempts (per email + IP)
-        $key = Str::lower($credentials['email']).'|'.$request->ip();
+        $key = $credentials['email'].'|'.$request->ip();
         if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
             $minutes = (int) ceil(RateLimiter::availableIn($key) / 60);
 

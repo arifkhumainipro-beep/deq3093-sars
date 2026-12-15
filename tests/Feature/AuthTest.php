@@ -88,4 +88,14 @@ class AuthTest extends TestCase
     {
         $this->actingAs($this->user('admin'))->get('/')->assertRedirect('/admin/dashboard');
     }
+
+    public function test_cr001_login_normalizes_email_case_and_whitespace(): void
+    {
+        $this->post('/login', [
+            'email' => '  '.strtoupper(self::STUDENT).'  ',
+            'password' => 'Student@123',
+        ])->assertRedirect('/student/dashboard');
+
+        $this->assertAuthenticated();
+    }
 }
