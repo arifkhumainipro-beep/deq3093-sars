@@ -1,0 +1,39 @@
+# CI-CFG-002: Automated CI/CD Pipeline for SARS (DEQ3093 - PLO6)
+name: SARS Laravel CI Pipeline
+
+on:
+  push:
+    branches: ["main", "develop", "feature/**", "hotfix/**"]
+  pull_request:
+    branches: ["main", "develop"]
+
+jobs:
+  lint-and-test:
+    name: PHP Syntax Lint & Laravel PHPUnit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, pdo, pdo_sqlite, pdo_mysql, fileinfo, intl
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Prepare environment file & application key
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Run PHP Syntax Check (Lint)
+        run: |
+          find app routes database tests -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Run Automated PHPUnit Test Suite
+        run: php artisan test --colors=always
