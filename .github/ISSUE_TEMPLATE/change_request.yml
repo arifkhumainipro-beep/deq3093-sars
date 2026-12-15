@@ -1,0 +1,89 @@
+name: Change Request (CR)
+description: Submit a formal Software Configuration Management Change Request (DEQ3093 Part B)
+title: "[CR-00X] Short descriptive title"
+labels: ["change-request", "status:submitted"]
+body:
+  - type: input
+    id: cr_id
+    attributes:
+      label: Change Request ID
+      placeholder: "CR-001"
+    validations:
+      required: true
+  - type: input
+    id: requester
+    attributes:
+      label: Requester Name & SCM Role
+      placeholder: "e.g., Ahmad Danial (QA Lead)"
+    validations:
+      required: true
+  - type: input
+    id: submission_date
+    attributes:
+      label: Submission Date
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: dropdown
+    id: cr_type
+    attributes:
+      label: Change Category
+      options:
+        - Critical Defect (Hotfix)
+        - New Requirement (Feature)
+        - Performance / Environment Change
+        - Enhancement Proposal (Low-ROI / High-Risk)
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority Level
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+  - type: input
+    id: affected_cis
+    attributes:
+      label: Affected Configuration Items (CI IDs)
+      placeholder: "e.g., CI-SRC-001, CI-TST-001"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Change Description
+      description: Detailed description of the defect, requirement, or proposed change in SARS.
+    validations:
+      required: true
+  - type: textarea
+    id: justification
+    attributes:
+      label: Business / Technical Justification
+      description: Why is this change required?
+    validations:
+      required: true
+  - type: textarea
+    id: impact_analysis
+    attributes:
+      label: Impact Analysis (Cost, Time, Risk, Functionality)
+      value: |
+        - **Cost Impact:** 
+        - **Time (Schedule) Impact:** 
+        - **Risk (Technical/Security) Impact:** 
+        - **Functionality Impact:** 
+    validations:
+      required: true
+  - type: dropdown
+    id: approval_authority
+    attributes:
+      label: Required Approval Authority
+      options:
+        - Project Manager (Fast-track / Minor)
+        - Change Control Board (CCB - Formal Vote)
+    validations:
+      required: true
