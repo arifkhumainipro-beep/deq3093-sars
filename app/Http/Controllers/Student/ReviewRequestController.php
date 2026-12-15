@@ -53,6 +53,16 @@ class ReviewRequestController extends Controller
         ]);
     }
 
+    /** CR-002: Render printable PDF summary slip for the student's own request. */
+    public function export(Request $request, int $id)
+    {
+        $reviewRequest = $this->ownRequest($request, $id)->load(['student', 'category']);
+
+        return view('student.export', [
+            'reviewRequest' => $reviewRequest,
+        ]);
+    }
+
     public function update(ReviewRequestForm $form, int $id)
     {
         $reviewRequest = $this->ownRequest($form, $id);
