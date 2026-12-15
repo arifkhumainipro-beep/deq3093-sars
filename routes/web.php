@@ -30,6 +30,7 @@ Route::middleware(['auth', 'role:student'])->prefix('student')->name('student.')
     Route::get('/requests/create', [ReviewRequestController::class, 'create'])->name('requests.create');
     Route::post('/requests', [ReviewRequestController::class, 'store'])->name('requests.store');
     Route::get('/requests/{id}/edit', [ReviewRequestController::class, 'edit'])->whereNumber('id')->name('requests.edit');
+    Route::get('/requests/{id}/export', [ReviewRequestController::class, 'export'])->whereNumber('id')->name('requests.export');
     Route::put('/requests/{id}', [ReviewRequestController::class, 'update'])->whereNumber('id')->name('requests.update');
     Route::delete('/requests/{id}', [ReviewRequestController::class, 'destroy'])->whereNumber('id')->name('requests.destroy');
 });
