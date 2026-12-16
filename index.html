@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Academic Review System (SARS) · Interactive Preview</title>
+  <style>
+    :root {
+      --primary: #0b5cad; --primary-hover: #094a8c; --primary-soft: #e8f1fb;
+      --text: #1d2433; --muted: #5f6b7d; --border: #dde2ea; --bg: #f4f6f9; --surface: #ffffff;
+      --pending: #8a5a00; --pending-bg: #fff4d6; --pending-bd: #f5d27a;
+      --approved: #13703f; --approved-bg: #e3f6ea; --approved-bd: #9fd8b5;
+      --rejected: #b42318; --rejected-bg: #fde8e7; --rejected-bd: #f3aaa4;
+      --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+    .hidden { display: none !important; }
+    .topbar { position: sticky; top: 0; z-index: 20; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border); gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .demo-pill { font-size: .75rem; font-weight: 600; background: var(--primary-soft); color: var(--primary); padding: 3px 9px; border-radius: 99px; border: 1px solid #b7d3f2; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; font-size: .88rem; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: .88rem; cursor: pointer; text-decoration: none; }
+    .btn:hover { background: var(--bg); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 5px 10px; font-size: .8rem; }
+    .btn-danger { color: var(--rejected); border-color: var(--rejected-bd); background: var(--rejected-bg); }
+    .btn-success { color: var(--approved); border-color: var(--approved-bd); background: var(--approved-bg); }
+
+    /* Login View */
+    .login-wrap { min-height: calc(100vh - 56px); display: grid; place-items: center; padding: 24px; }
+    .login-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 28px; }
+    .login-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; margin: 0 auto 12px; font-size: 1.5rem; }
+    .login-card h1 { font-size: 1.35rem; text-align: center; margin: 0 0 4px; }
+    .login-sub { text-align: center; color: var(--muted); font-size: .9rem; margin: 0 0 20px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: .86rem; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 7px; font: inherit; font-size: .92rem; }
+    .quick-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+    .quick-btns { display: flex; gap: 8px; margin-top: 8px; }
+    .quick-btns .btn { flex: 1; justify-content: center; font-size: .8rem; }
+    .alert { padding: 10px 12px; border-radius: 7px; font-size: .86rem; margin-bottom: 14px; }
+    .alert-err { background: var(--rejected-bg); color: var(--rejected); border: 1px solid var(--rejected-bd); }
+    .alert-ok { background: var(--approved-bg); color: var(--approved); border: 1px solid var(--approved-bd); }
+
+    /* App Shell */
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+    .page-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .page-head h1 { margin: 0; font-size: 1.45rem; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+    .stat-label { font-size: .85rem; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 1.9rem; font-weight: 750; margin-top: 4px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 20px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 650; font-size: .8rem; text-transform: uppercase; letter-spacing: .02em; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: .76rem; font-weight: 700; border: 1px solid transparent; }
+    .badge-Pending { background: var(--pending-bg); color: var(--pending); border-color: var(--pending-bd); }
+    .badge-Approved { background: var(--approved-bg); color: var(--approved); border-color: var(--approved-bd); }
+    .badge-Rejected { background: var(--rejected-bg); color: var(--rejected); border-color: var(--rejected-bd); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: grid; place-items: center; padding: 16px; z-index: 50; }
+    .modal { width: 100%; max-width: 640px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 12px 32px rgba(0,0,0,.22); max-height: 90vh; overflow-y: auto; }
+    .slip-head { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+    .slip-table th { width: 32%; text-transform: none; font-size: .86rem; }
+    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    @media print { .no-print { display: none !important; } .modal-bg { position: static; background: none; padding: 0; } .modal { box-shadow: none; max-width: 100%; } }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="#">
+      <span>🎓 Student Academic Review System (SARS)</span>
+      <span class="demo-pill">v1.1.0 GitHub Pages Preview</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="https://github.com/arifkhumainipro-beep/deq3093-sars" target="_blank" rel="noopener">GitHub Repo</a>
+      <span id="userLabel" class="hidden" style="font-weight:600;"></span>
+      <button id="logoutBtn" class="btn btn-sm hidden" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-wrap no-print">
+    <div class="login-card">
+      <div class="login-icon">🎓</div>
+      <h1>Student Academic Review System</h1>
+      <p class="login-sub">DEQ3093 Group 3 (UPSI) — Interactive Static Preview</p>
+      <div id="loginError" class="alert alert-err hidden"></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="text" placeholder="Enter your email" value="d20231106401@siswa.upsi.edu.my" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter your password" value="Student@123" required>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Login</button>
+      </form>
+      <div class="quick-box">
+        <strong>1-Click Demo Accounts</strong> (supports CR-001 email case/space normalization):
+        <div class="quick-btns">
+          <button class="btn" type="button" onclick="quickLogin('student')">Student (Syamimi)</button>
+          <button class="btn" type="button" onclick="quickLogin('admin')">Admin Fakulti</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <main id="appView" class="container hidden no-print">
+    <div class="page-head">
+      <div>
+        <h1 id="welcomeTitle">Dashboard</h1>
+        <p id="welcomeSub" style="color:var(--muted);margin:2px 0 0;font-size:.9rem;"></p>
+      </div>
+      <div id="studentActions" class="hidden">
+        <button class="btn btn-primary" onclick="openNewModal()">+ New Review Request</button>
+      </div>
+    </div>
+
+    <div id="flashMsg" class="alert alert-ok hidden"></div>
+
+    <div class="stats" id="statsGrid"></div>
+
+    <div class="card">
+      <h2 id="tableTitle">Academic Review Requests</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th id="studentColHead">Student</th>
+              <th>Subject</th>
+              <th>Category &amp; Justification</th>
+              <th>Status</th>
+              <th>Admin Remarks</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="requestsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- NEW REQUEST MODAL -->
+  <div id="newModal" class="modal-bg hidden no-print">
+    <div class="modal">
+      <h2 style="margin-top:0;">Submit Academic Review Request</h2>
+      <form onsubmit="submitRequest(event)">
+        <div class="field">
+          <label for="reqCat">Review Category</label>
+          <select id="reqCat" onchange="populateReasons()" required></select>
+        </div>
+        <div class="field">
+          <label for="reqCode">Subject Code (e.g. DEQ3093)</label>
+          <input id="reqCode" type="text" placeholder="DEQ3093" pattern="[A-Za-z]{3}[0-9]{4}" required>
+        </div>
+        <div class="field">
+          <label for="reqReason">Reason for Review</label>
+          <select id="reqReason" required></select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closeModal('newModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CR-002 PDF SLIP MODAL -->
+  <div id="slipModal" class="modal-bg hidden">
+    <div class="modal" id="slipContent"></div>
+  </div>
+
+  <script>
+    const REASONS = {
+      'Semakan Markah Peperiksaan': [
+        'Exam marks were not fully counted or added up wrongly',
+        'Some answers in the exam script were not marked',
+        'Exam mark in the system does not match the marked script'
+      ],
+      'Semakan Markah Kerja Kursus': [
+        'Assignment, quiz or project marks are missing',
+        'Assignment was submitted on time but marked as late',
+        'Group project marks were not given correctly'
+      ],
+      'Semakan Gred Akhir': [
+        'Final grade does not match the total marks',
+        'Carry marks were not included in the final grade',
+        'Wrong grading scale was applied'
+      ],
+      'Keputusan Pentadbiran Akademik': [
+        'Course registration or withdrawal was rejected wrongly',
+        'Academic status was recorded wrongly',
+        'Credit transfer was not approved'
+      ]
+    };
+
+    const USERS = {
+      'd20231106401@siswa.upsi.edu.my': { name: 'Nurliyana Syamimi binti Othman', email: 'd20231106401@siswa.upsi.edu.my', pass: 'Student@123', role: 'student' },
+      'admin@sars.test': { name: 'Admin Fakulti', email: 'admin@sars.test', pass: 'Admin@123', role: 'admin' }
+    };
+
+    let requests = [
+      { id: 1, student: 'Nurliyana Syamimi binti Othman', email: 'd20231106401@siswa.upsi.edu.my', code: 'KPF3012', cat: 'Semakan Markah Peperiksaan', reason: 'Marks for Section B were not fully counted based on the answer scheme.', status: 'Pending', remarks: '' },
+      { id: 2, student: 'Nurliyana Syamimi binti Othman', email: 'd20231106401@siswa.upsi.edu.my', code: 'DES3073', cat: 'Semakan Markah Kerja Kursus', reason: 'Group project marks are missing the presentation component.', status: 'Approved', remarks: 'Your request has been approved. Please check your updated result.' },
+      { id: 3, student: 'Nurliyana Syamimi binti Othman', email: 'd20231106401@siswa.upsi.edu.my', code: 'MTE3013', cat: 'Semakan Markah Kerja Kursus', reason: 'Quiz 2 marks were recorded as zero although I attended.', status: 'Approved', remarks: 'Marks updated after checking attendance record.' },
+      { id: 4, student: 'Nur Izzati binti Md Rajmi', email: 'd20231106358@siswa.upsi.edu.my', code: 'KPF3022', cat: 'Semakan Markah Peperiksaan', reason: 'Final exam script total does not match page marks.', status: 'Pending', remarks: '' },
+      { id: 5, student: 'Nur Izzati binti Md Rajmi', email: 'd20231106358@siswa.upsi.edu.my', code: 'DES3063', cat: 'Semakan Markah Kerja Kursus', reason: 'Requesting review of lab test result.', status: 'Rejected', remarks: 'Lab test marking was checked and is correct.' },
+      { id: 6, student: 'Nurul Atiqah binti Md Isa', email: 'd20231106382@siswa.upsi.edu.my', code: 'HBP2033', cat: 'Semakan Gred Akhir', reason: 'Carry mark is lower than my own calculation.', status: 'Pending', remarks: '' },
+      { id: 7, student: 'Zarith Sufizah binti Abu Bakar', email: 'd20231106410@siswa.upsi.edu.my', code: 'DES2013', cat: 'Semakan Markah Kerja Kursus', reason: 'Final project demo marks were not recorded.', status: 'Approved', remarks: 'Demo marks recorded.' }
+    ];
+
+    let currentUser = null;
+
+    function quickLogin(role) {
+      document.getElementById('email').value = role === 'admin' ? 'admin@sars.test' : 'd20231106401@siswa.upsi.edu.my';
+      document.getElementById('password').value = role === 'admin' ? 'Admin@123' : 'Student@123';
+      handleLogin(new Event('submit'));
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      // CR-001: normalize email case and whitespace
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const pass = document.getElementById('password').value;
+      const u = USERS[email];
+      const err = document.getElementById('loginError');
+      if (!u || u.pass !== pass) {
+        err.textContent = 'Incorrect email or password.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      currentUser = u;
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      document.getElementById('userLabel').textContent = `${u.name} (${u.role.toUpperCase()})`;
+      document.getElementById('userLabel').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      renderApp();
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      document.getElementById('userLabel').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+    }
+
+    function flash(msg) {
+      const el = document.getElementById('flashMsg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function renderApp() {
+      const isAdmin = currentUser.role === 'admin';
+      const visible = isAdmin ? requests : requests.filter(r => r.email === currentUser.email);
+      document.getElementById('welcomeTitle').textContent = `Welcome, ${currentUser.name.split(' ')[0]}`;
+      document.getElementById('welcomeSub').textContent = isAdmin
+        ? 'Administrator Dashboard — Review, approve, or reject student academic review requests.'
+        : 'Student Dashboard — Submit pending requests or export official PDF slips (CR-002).';
+      document.getElementById('studentActions').classList.toggle('hidden', isAdmin);
+      document.getElementById('studentColHead').classList.toggle('hidden', !isAdmin);
+
+      const counts = {
+        Total: visible.length,
+        Pending: visible.filter(r => r.status === 'Pending').length,
+        Approved: visible.filter(r => r.status === 'Approved').length,
+        Rejected: visible.filter(r => r.status === 'Rejected').length
+      };
+      document.getElementById('statsGrid').innerHTML = Object.entries(counts).map(([k, v]) => `
+        <div class="stat"><div class="stat-label">${k} Requests</div><div class="stat-value">${v}</div></div>
+      `).join('');
+
+      document.getElementById('requestsBody').innerHTML = visible.map(r => `
+        <tr>
+          <td><strong>SARS-${String(r.id).padStart(5, '0')}</strong></td>
+          <td class="${isAdmin ? '' : 'hidden'}">${r.student}</td>
+          <td><strong>${r.code}</strong></td>
+          <td><div style="font-weight:600;">${r.cat}</div><div style="color:var(--muted);font-size:.83rem;">${r.reason}</div></td>
+          <td><span class="badge badge-${r.status}">${r.status}</span></td>
+          <td>${r.remarks || '<span style="color:var(--muted);">—</span>'}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm" onclick="openSlip(${r.id})">PDF Slip (CR-002)</button>
+            ${!isAdmin && r.status === 'Pending' ? `<button class="btn btn-sm btn-danger" onclick="deleteReq(${r.id})">Delete</button>` : ''}
+            ${isAdmin && r.status === 'Pending' ? `
+              <button class="btn btn-sm btn-success" onclick="decideReq(${r.id}, 'Approved')">Approve</button>
+              <button class="btn btn-sm btn-danger" onclick="decideReq(${r.id}, 'Rejected')">Reject</button>
+            ` : ''}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openNewModal() {
+      const catSel = document.getElementById('reqCat');
+      catSel.innerHTML = Object.keys(REASONS).map(c => `<option value="${c}">${c}</option>`).join('');
+      populateReasons();
+      document.getElementById('reqCode').value = '';
+      document.getElementById('newModal').classList.remove('hidden');
+    }
+
+    function populateReasons() {
+      const cat = document.getElementById('reqCat').value;
+      document.getElementById('reqReason').innerHTML = REASONS[cat].map(r => `<option value="${r}">${r}</option>`).join('');
+    }
+
+    function submitRequest(e) {
+      e.preventDefault();
+      const code = document.getElementById('reqCode').value.trim().toUpperCase();
+      const cat = document.getElementById('reqCat').value;
+      const reason = document.getElementById('reqReason').value;
+      const nextId = Math.max(...requests.map(r => r.id)) + 1;
+      requests.unshift({ id: nextId, student: currentUser.name, email: currentUser.email, code, cat, reason, status: 'Pending', remarks: '' });
+      closeModal('newModal');
+      flash(`Request for ${code} submitted successfully.`);
+      renderApp();
+    }
+
+    function deleteReq(id) {
+      requests = requests.filter(r => r.id !== id);
+      flash('Pending request deleted.');
+      renderApp();
+    }
+
+    function decideReq(id, status) {
+      const remark = prompt(`Enter administrator remarks for ${status}:`, status === 'Approved' ? 'Approved after verification.' : 'Reviewed and original marks confirmed.');
+      if (remark === null) return;
+      const item = requests.find(r => r.id === id);
+      if (item) { item.status = status; item.remarks = remark || 'Processed by administrator.'; }
+      flash(`Request SARS-${String(id).padStart(5, '0')} marked as ${status}.`);
+      renderApp();
+    }
+
+    function openSlip(id) {
+      const r = requests.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('slipContent').innerHTML = `
+        <div class="slip-head">
+          <h2 style="margin:0 0 4px;">Student Academic Review System (SARS) — Official Report Slip</h2>
+          <small style="color:var(--muted);">Reference ID: SARS-${String(r.id).padStart(5, '0')} · CR-002 Export Feature</small>
+        </div>
+        <table class="slip-table">
+          <tr><th>Student Name</th><td>${r.student}</td></tr>
+          <tr><th>Student Email</th><td>${r.email}</td></tr>
+          <tr><th>Subject Code</th><td>${r.code}</td></tr>
+          <tr><th>Review Category</th><td>${r.cat}</td></tr>
+          <tr><th>Reason / Justification</th><td>${r.reason}</td></tr>
+          <tr><th>Status</th><td><span class="badge badge-${r.status}">${r.status}</span></td></tr>
+          <tr><th>Admin Remarks</th><td>${r.remarks || 'Pending administrator review'}</td></tr>
+        </table>
+        <div class="no-print" style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+          <button class="btn" onclick="closeModal('slipModal')">Close</button>
+          <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      `;
+      document.getElementById('slipModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  </script>
+</body>
+</html>
