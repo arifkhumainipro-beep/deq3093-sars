@@ -1,6 +1,51 @@
-# Student Academic Review System (SARS) — v1.0 (Laravel)
+# 🎓 Student Academic Review System (SARS) — DEQ3093 SCM (Group 3)
 
-First working release (Iteration 1) built from the DES3083 Group 3 wireframes.
+[![SARS Laravel CI Pipeline](https://github.com/arifkhumainipro-beep/deq3093-sars/actions/workflows/ci.yml/badge.svg)](https://github.com/arifkhumainipro-beep/deq3093-sars/actions/workflows/ci.yml)
+[![Live Interactive Preview](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0b5cad?style=flat&logo=github)](https://arifkhumainipro-beep.github.io/deq3093-sars/)
+[![Baseline](https://img.shields.io/badge/Baseline-v1.1.0-13703f?style=flat)](https://github.com/arifkhumainipro-beep/deq3093-sars/tags)
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?style=flat&logo=php&logoColor=white)](https://www.php.net)
+[![Course](https://img.shields.io/badge/UPSI-DEQ3093%20SCM-blue?style=flat)](https://github.com/arifkhumainipro-beep/deq3093-sars)
+
+> **Course:** DEQ3093 – Software Configuration Management (A261) · **Institution:** Universiti Pendidikan Sultan Idris (UPSI)  
+> **Live Interactive Preview:** [https://arifkhumainipro-beep.github.io/deq3093-sars/](https://arifkhumainipro-beep.github.io/deq3093-sars/)  
+> **CSA Kanban Board:** [SARS CSA Change Log (GitHub Projects)](https://github.com/arifkhumainipro-beep/deq3093-sars/projects)
+
+---
+
+## SCM Team Organization (Group 3)
+
+| No. | Full Name | Assigned SCM Role | Key Responsibilities |
+|---|---|---|---|
+| 1 | **NURUL NADIATUL ARFAH BINTI MOHD ZAMROS (GL)** | Project Manager (PM) | Schedule, PM fast-track approvals, CCB coordination & final report |
+| 2 | **ARIF KHUMAINI BIN MUHAMAD FAIRUZ** | Configuration Manager | 3-tier repo, Branch Protection, CI Register, Baselines & CSA Report |
+| 3 | **ZARITH SUFIZAH BINTI ABU BAKAR** | Lead Developer | Check-out/check-in, CR implementation, PRs & merge conflict resolution |
+| 4 | **ANDY WELLINGTON** | QA Lead | Controlled Library testing, PHPUnit regression tests & GitHub Actions CI |
+| 5 | **NUR BATRISYIA AMANI BINTI MOHD YAZID** | System / Security Architect | SRS/SDD/ERD/UML updates, 4-dimension Impact Analysis & CCB security review |
+
+---
+
+## Three-Tier System Library Architecture & SCM Artifacts
+
+```mermaid
+flowchart LR
+    DYN["Dynamic Library<br/>(hotfix/*, feature/*)"] -->|"PR + Automated CI"| CTRL["Controlled Library<br/>(develop)"]
+    CTRL -->|"PR + Peer Approval + CI"| STAT["Static Library<br/>(main - Protected + Tags)"]
+```
+
+| SCM Artifact | Location / Link |
+|---|---|
+| **Official Baselines** | [`v1.0.0-req`](https://github.com/arifkhumainipro-beep/deq3093-sars/tree/v1.0.0-req) · [`v1.0.0-des`](https://github.com/arifkhumainipro-beep/deq3093-sars/tree/v1.0.0-des) · [`v1.0.0-prod`](https://github.com/arifkhumainipro-beep/deq3093-sars/tree/v1.0.0-prod) |
+| **CI Register (14 CIs)** | [`docs/scm/CI_Register.md`](docs/scm/CI_Register.md) |
+| **CSA Change Log** | [`docs/scm/CSA_Change_Log.md`](docs/scm/CSA_Change_Log.md) |
+| **Change Requests (CR-001 – CR-004)** | [GitHub Issues](https://github.com/arifkhumainipro-beep/deq3093-sars/issues?q=is%3Aissue) *(CR-004 permanently retained)* |
+| **CI/CD Pipeline (33/33 Tests Passing)** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) · [Actions Runs](https://github.com/arifkhumainipro-beep/deq3093-sars/actions) |
+
+---
+
+## Application Overview (Laravel)
+
+First working release (Iteration 1) built from the DES3083 Group 3 wireframes, upgraded to **v1.1.0** with `CR-001` (login email normalization), `CR-002` (printable PDF slip export), and `CR-003` (composite DB indexing).
 Students submit academic review requests; the administrator approves or rejects them.
 
 **Stack:** Laravel 13 (PHP 8.3+) · MySQL / MariaDB · Blade views · plain CSS and JavaScript (no npm build needed).
