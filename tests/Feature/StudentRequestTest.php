@@ -161,4 +161,21 @@ class StudentRequestTest extends TestCase
             ->assertSee('Semakan Markah Peperiksaan')
             ->assertDontSee('KPF3022'); // Aminah's request
     }
+
+    public function test_cr002_student_can_export_own_request_as_printable_report(): void
+    {
+        $r = $this->approvedOwnRequest();
+
+        $this->get("/student/requests/{$r->id}/export")
+            ->assertOk()
+            ->assertSee('Official Report Slip')
+            ->assertSee($r->subject_code)
+            ->assertSee('Print / Save as PDF');
+    }
+
+    public function test_cr002_student_cannot_export_another_students_request(): void
+    {
+        $this->get("/student/requests/{$this->otherStudentsRequest()->id}/export")
+            ->assertNotFound();
+    }
 }
