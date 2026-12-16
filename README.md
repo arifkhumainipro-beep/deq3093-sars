@@ -208,3 +208,10 @@ git branch -M main
 git push -u origin main --tags
 ```
 `vendor/` and `.env` are already excluded by `.gitignore`.
+
+Group Members 
+1) NURUL NADIATUL ARFAH BINTI MOHD ZAMROS
+2) ZARITH SUFIZAH BINTI ABU BAKAR
+3) NUR BATRISYIA AMANI BINTI MOHD YAZID
+4) ANDY WELLINGTON
+5) ARIF KHUMAINI BIN MUHAMAD FAIRUZ
