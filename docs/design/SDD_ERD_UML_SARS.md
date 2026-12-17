@@ -90,3 +90,4 @@ flowchart LR
     Admin --> UC4
     Admin --> UC5
 ```
+v1.1.0 Update: Added composite DB indexes (CR-003) and ownership=checked PDF slip export (CR-002)
